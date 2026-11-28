@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Edge Navigation</string>
+    <string name="app_version">Version %1$s</string>
+    <string name="service_summary">Swipe to go Back, Home, or to Recents</string>
+    <string name="service_description">Adds small touch areas along the screen edges. When you swipe from one of these areas, the service asks Android to go Back, go Home, or open Recents. The service does not read the contents of other apps.</string>
+    <string name="accessibility_off">Accessibility service is off</string>
+    <string name="accessibility_on">Accessibility service is on</string>
+    <string name="accessibility_settings">Open Accessibility settings</string>
+    <string name="pause">Pause gestures</string>
+    <string name="show_zones">Show swipe areas</string>
+    <string name="swipe_zones">Swipe zones</string>
+    <string name="zone_left">Left zone</string>
+    <string name="zone_right">Right zone</string>
+    <string name="zone_bottom">Bottom zone</string>
+    <string name="zone_size">Size</string>
+    <string name="zone_size_done">Done</string>
+    <string name="zone_size_show">Show size controls for %1$s</string>
+    <string name="zone_size_hide">Hide size controls for %1$s</string>
+    <string name="zone_width_value">Width · %1$d dp</string>
+    <string name="zone_height_value">Height · %1$d dp</string>
+    <string name="back_hint">Back · Swipe inward from the middle of either side.</string>
+    <string name="home_hint">Home · Swipe up and release from the bottom center.</string>
+    <string name="recents_hint">Recents · Swipe up from the same area and hold.</string>
+    <string name="setup_hint">Keep system navigation set to Buttons. Start bottom swipes just above the buttons.</string>
+    <string name="action_unavailable">Android did not perform %1$s.</string>
+    <string name="back">Back</string>
+    <string name="home">Home</string>
+    <string name="recents">Recents</string>
+</resources>
