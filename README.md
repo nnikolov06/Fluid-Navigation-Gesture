@@ -23,6 +23,29 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 You can also transfer `app-debug.apk` to the phone and open it there. The version is shown directly below **Edge Navigation** on the main screen.
 
+The wrapper pins Gradle 9.9.3 and its distribution SHA-256. Gradle checks plugin and dependency artifacts against [the verification metadata](gradle/verification-metadata.xml). Review new checksums against the publishers' artifacts when updating dependencies. [Gradle dependency verification](https://docs.gradle.org/current/userguide/dependency_verification.html)
+
+## Build a signed release
+
+Keep the debug build for personal testing. For distribution, build the non-debuggable release and sign it with a dedicated keystore stored outside this repo. Create the keystore once and keep a secure backup so you can sign later updates with the same key. The tools prompt for passwords.
+
+```sh
+keytool -genkeypair -keystore /path/to/edge-navigation.p12 -storetype PKCS12 \
+  -alias edge-navigation -keyalg RSA -keysize 3072 -validity 10000
+
+./gradlew :app:assembleRelease :app:lintRelease
+
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" sign \
+  --ks /path/to/edge-navigation.p12 --ks-key-alias edge-navigation \
+  --out app/build/outputs/apk/release/edge-navigation-release.apk \
+  app/build/outputs/apk/release/app-release-unsigned.apk
+
+"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs \
+  app/build/outputs/apk/release/edge-navigation-release.apk
+```
+
+When sharing the release APK, publish the expected signer certificate SHA-256 through a trusted channel so recipients can compare it with the output of `apksigner verify --print-certs`. Android requires an update to use the original signing key. Switching from the debug APK to a release signed with a different key requires uninstalling the debug APK, which clears its settings. [Android app signing](https://developer.android.com/studio/publish/app-signing)
+
 ## Set up on the Xiaomi 17 Ultra
 
 1. Set Niagara as the default Home app and select **Buttons** under system navigation.
